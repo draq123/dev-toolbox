@@ -51,7 +51,7 @@ npm i -g github:draq123/dev-toolbox
 That installs all nine CLIs in the package. Try one without installing:
 
 ```bash
-npx -y github:draq123/dev-toolbox dead-links .
+npm exec --yes --package=github:draq123/dev-toolbox -- dead-links .
 ```
 
 To pin a fixed version, install the release tarball:
