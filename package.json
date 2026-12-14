@@ -9,6 +9,22 @@
   "engines": {
     "node": ">=20"
   },
+  "bin": {
+    "env-sync": "tools/01-env-sync/bin/env-sync.js",
+    "port-killer": "tools/02-port-killer/bin/port-killer.js",
+    "dead-links": "tools/03-dead-link-checker/bin/dead-links.js",
+    "organize-downloads": "tools/04-downloads-organizer/bin/organize-downloads.js",
+    "page-watch": "tools/05-page-watch/bin/page-watch.js",
+    "image-squeeze": "tools/06-image-squeeze/bin/image-squeeze.js",
+    "git-tidy": "tools/07-git-tidy/bin/git-tidy.js",
+    "mock-seeder": "tools/09-mock-seeder/bin/mock-seeder.js",
+    "readme-toc": "tools/10-readme-toc/bin/readme-toc.js"
+  },
+  "files": [
+    "tools/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test",
     "toc": "node tools/10-readme-toc/bin/readme-toc.js README.md --write"

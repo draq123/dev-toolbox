@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>dev-toolbox demo</title>
+    <style>
+      /* Rendered at 2x and downscaled by scripts/make-demo-gif.mjs. */
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; background: #0d1117; }
+      body { width: 1520px; height: 812px; overflow: hidden; }
+
+      #term {
+        width: 1520px;
+        height: 812px;
+        background: #0d1117;
+        color: #c9d1d9;
+        font: 30px/44px "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+        font-variant-ligatures: none;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 76px;
+        padding: 0 30px;
+        background: #161b22;
+        border-bottom: 2px solid #21262d;
+      }
+      .dot { width: 26px; height: 26px; border-radius: 50%; }
+      .dot.r { background: #ff5f57; }
+      .dot.y { background: #febc2e; }
+      .dot.g { background: #28c840; }
+      .title {
+        flex: 1;
+        text-align: center;
+        margin-right: 94px;
+        color: #7d8590;
+        font-size: 26px;
+        letter-spacing: 0.02em;
+      }
+
+      #screen { padding: 34px 38px; white-space: pre; }
+
+      .user { color: #79c0ff; }
+      .sep { color: #d2a8ff; }
+      .dim { color: #7d8590; }
+      .red { color: #ff7b72; }
+      .green { color: #3fb950; }
+      .yellow { color: #d29922; }
+      .cyan { color: #79c0ff; }
+      .white { color: #e6edf3; font-weight: 600; }
+
+      .cursor {
+        display: inline-block;
+        width: 17px;
+        height: 34px;
+        margin-left: 2px;
+        vertical-align: -6px;
+        background: #c9d1d9;
+      }
+      .cursor.off { background: transparent; box-shadow: inset 0 0 0 2px #30363d; }
+    </style>
+  </head>
+  <body>
+    <div id="term">
+      <div class="bar">
+        <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+        <span class="title">acme-api — zsh — 82×23</span>
+      </div>
+      <div id="screen"></div>
+    </div>
+
+    <script>
+      // Deterministic frame renderer. screenshots are taken for n = 0..TOTAL-1.
+      const FPS = 10;
+      const CMD = "env-sync . --generate";
+      const TYPE_START = 0.35;
+      const TYPE_STEP = 0.055;
+      const OUTPUT_START = 1.55;
+      const LINE_STEP = 0.075;
+      const END = 4.3;
+
+      // Real output of tools/01-env-sync on the demo fixture, with the fixture
+      // path shortened to ~/acme-api and separators normalised to "/".
+      const OUT = [
+        { html: '<span class="dim">env-sync</span> ~/acme-api' },
+        { html: '<span class="dim">scanned 2 files, found 5 variables</span>' },
+        { html: "" },
+        { html: '<span class="white">Missing from .env (3):</span>' },
+        { html: '  <span class="red">JWT_SECRET</span>  <span class="dim">(src/server.js)</span>' },
+        { html: '  <span class="red">MAIL_FROM</span>  <span class="dim">(src/mailer.js)</span>' },
+        { html: '  <span class="red">SMTP_URL</span>  <span class="dim">(src/mailer.js)</span>' },
+        { html: "" },
+        { html: '<span class="yellow">Unused in .env (1):</span> LEGACY_TOKEN' },
+        { html: "" },
+        { html: '<span class="green">Added 5 keys to ~/acme-api/.env.example:</span>' },
+        { html: '  <span class="dim">DATABASE_URL, JWT_SECRET, MAIL_FROM, PORT, SMTP_URL</span>' },
+        { html: '<span class="red">✖ 3 variables missing from .env.</span>' },
+      ];
+
+      const TOTAL = Math.ceil(END * FPS);
+
+      function cursor(blinkPhase) {
+        return `<span class="cursor${blinkPhase ? " off" : ""}"></span>`;
+      }
+
+      function renderFrame(n) {
+        const t = n / FPS;
+        const blink = Math.floor(t * 2) % 2 === 1;
+        const typed = Math.max(0, Math.min(CMD.length, Math.floor((t - TYPE_START) / TYPE_STEP) + 1));
+        const visible = typed > 0 ? CMD.slice(0, typed) : "";
+        const typing = t < TYPE_START + CMD.length * TYPE_STEP;
+
+        let html = `<span class="user">~/acme-api</span> <span class="sep">❯</span> ${visible}`;
+        if (typing || t < OUTPUT_START) html += cursor(blink);
+
+        if (t >= OUTPUT_START) {
+          const shown = Math.min(OUT.length, Math.floor((t - OUTPUT_START) / LINE_STEP) + 1);
+          html += "\n";
+          for (let i = 0; i < shown; i += 1) {
+            html += OUT[i].html;
+            if (i === shown - 1 && shown < OUT.length) html += cursor(blink);
+            html += "\n";
+          }
+          if (shown === OUT.length) html += cursor(blink);
+        }
+
+        document.getElementById("screen").innerHTML = html;
+        return { frame: n, t };
+      }
+
+      window.renderFrame = renderFrame;
+      window.TOTAL_FRAMES = TOTAL;
+      renderFrame(Number(new URLSearchParams(location.search).get("f") ?? 0));
+    </script>
+  </body>
+</html>

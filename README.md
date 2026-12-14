@@ -1,5 +1,7 @@
 # dev-toolbox
 
+![Five-second demo: env-sync lists the env vars missing from .env, flags an unused one, and regenerates .env.example](docs/demo/demo.gif)
+
 <!-- badges -->
 [![CI](https://github.com/draq123/dev-toolbox/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/draq123/dev-toolbox/actions/workflows/ci.yml) ![version](https://img.shields.io/badge/version-1.0.0-blue.svg) ![license](https://img.shields.io/badge/license-MIT-green.svg) ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)
 <!-- /badges -->
@@ -11,6 +13,7 @@ Ten small, zero-dependency developer tools, one folder each. Every tool runs on 
 
 - [The tools](#the-tools)
 - [Requirements](#requirements)
+- [Install](#install)
 - [Quick start](#quick-start)
 - [Repository layout](#repository-layout)
 - [Development](#development)
@@ -36,6 +39,28 @@ Ten small, zero-dependency developer tools, one folder each. Every tool runs on 
 
 - Node.js **20 or newer** (tests run with the built-in `node:test` runner).
 - No dependencies to install. `image-squeeze` uses an optional local encoder (`sharp`, `cwebp`, ImageMagick or ffmpeg) for actual pixel conversion; metadata stripping works without one.
+
+## Install
+
+One line, no clone and no build:
+
+```bash
+npm i -g github:draq123/dev-toolbox
+```
+
+That installs all nine CLIs in the package. Try one without installing:
+
+```bash
+npx -y github:draq123/dev-toolbox dead-links .
+```
+
+To pin a fixed version, install the release tarball:
+
+```bash
+npm i -g https://github.com/draq123/dev-toolbox/releases/download/v1.0.0/dev-toolbox-1.0.0.tgz
+```
+
+The browser extension (tool 8) is loaded unpacked, not installed with npm: open `chrome://extensions`, enable Developer mode, click **Load unpacked**, and pick `tools/08-tab-session-export`.
 
 ## Quick start
 
