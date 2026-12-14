@@ -1,0 +1,5 @@
+# Keep the repo's text files LF so the shell scripts and Node tests behave the same everywhere.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
