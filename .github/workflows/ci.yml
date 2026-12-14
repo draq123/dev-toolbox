@@ -9,6 +9,9 @@ jobs:
   test:
     name: node ${{ matrix.node }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    # macOS arm64 runners are frequently left unassigned and cancelled after
+    # 15 minutes; keep the leg as a signal without failing the whole build.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
