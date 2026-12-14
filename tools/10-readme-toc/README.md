@@ -48,7 +48,7 @@ Generated badges:
 
 ```markdown
 <!-- badges -->
-![version](https://img.shields.io/badge/version-1.0.0-blue.svg) ![license](https://img.shields.io/badge/license-MIT-green.svg) ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)
+[![CI](https://github.com/you/repo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/you/repo/actions/workflows/ci.yml) ![version](https://img.shields.io/badge/version-1.0.0-blue.svg) ![license](https://img.shields.io/badge/license-MIT-green.svg) ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)
 <!-- /badges -->
 ```
 
@@ -59,6 +59,7 @@ Generated badges:
 - Anchors follow GitHub's slugger, including duplicate suffixes (`#install`, `#install-1`) and Unicode letters.
 - `--min-level` / `--max-level` control depth (default 2–4, so the page title is not listed).
 - Badges come from the manifest next to the README: version, license, language/runtime version, and an npm/PyPI/crates.io link.
+- When the manifest has a `repository` on GitHub and a workflow file exists in `.github/workflows`, a live CI badge is added first.
 - Running the tool twice is a no-op the second time; `--check` exits 1 exactly when a write would change something.
 
 ## Options

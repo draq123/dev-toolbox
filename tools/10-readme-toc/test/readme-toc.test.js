@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { parseHeadings, buildToc, updateToc, updateBadges, replaceBlock, TOC_START, TOC_END } from "../lib/toc.js";
@@ -72,9 +72,18 @@ test("replaceBlock reports absence cleanly", () => {
 });
 
 test("badges are generated from a manifest and stay stable", () => {
-  const manifest = { version: "1.2.3", license: "MIT", language: { label: "node", value: ">=20" } };
+  const manifest = {
+    version: "1.2.3",
+    license: "MIT",
+    language: { label: "node", value: ">=20" },
+    ci: {
+      image: "https://github.com/o/r/actions/workflows/ci.yml/badge.svg?branch=main",
+      link: "https://github.com/o/r/actions/workflows/ci.yml",
+    },
+  };
   const first = updateBadges("# T", manifest, { force: true });
   assert.equal(first.changed, true);
+  assert.match(first.markdown, /^<!-- badges -->\n\[!\[CI\]\(https:\/\/github\.com\/o\/r\/actions\/workflows\/ci\.yml\/badge\.svg\?branch=main\)\]/);
   assert.match(first.markdown, /img\.shields\.io\/badge\/version-1\.2\.3-blue/);
   assert.match(first.markdown, /license-MIT-green/);
   assert.match(first.markdown, /node-%3E%3D20-brightgreen/);
@@ -93,5 +102,21 @@ test("readManifest understands package.json", async () => {
   assert.equal(manifest.version, "0.4.0");
   assert.equal(manifest.language.value, ">=20");
   assert.equal(manifest.repository, "https://github.com/draq123/demo");
+  assert.deepEqual(manifest.github, { owner: "draq123", repo: "demo" });
+  assert.equal(manifest.ci, null);
   assert.equal(manifest.registry.name, "demo");
+});
+
+test("readManifest finds a workflow and builds a CI badge", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "readme-toc-"));
+  await writeFile(path.join(dir, "package.json"), JSON.stringify({
+    name: "demo", version: "0.4.0", repository: "https://github.com/draq123/demo.git",
+  }));
+  await mkdir(path.join(dir, ".github", "workflows"), { recursive: true });
+  await writeFile(path.join(dir, ".github", "workflows", "ci.yml"), "name: CI\n");
+  const manifest = await readManifest(dir);
+  assert.equal(manifest.ci.workflow, "ci.yml");
+  assert.equal(manifest.ci.branch, "main");
+  assert.match(manifest.ci.image, /^https:\/\/github\.com\/draq123\/demo\/actions\/workflows\/ci\.yml\/badge\.svg\?branch=main$/);
+  assert.match(manifest.ci.link, /\/actions\/workflows\/ci\.yml$/);
 });

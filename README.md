@@ -1,7 +1,7 @@
 # dev-toolbox
 
 <!-- badges -->
-![version](https://img.shields.io/badge/version-1.0.0-blue.svg) ![license](https://img.shields.io/badge/license-MIT-green.svg) ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)
+[![CI](https://github.com/draq123/dev-toolbox/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/draq123/dev-toolbox/actions/workflows/ci.yml) ![version](https://img.shields.io/badge/version-1.0.0-blue.svg) ![license](https://img.shields.io/badge/license-MIT-green.svg) ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)
 <!-- /badges -->
 
 Ten small, zero-dependency developer tools, one folder each. Every tool runs on plain Node.js (20+), needs no `npm install`, and can be dropped into a repo or a CI job on its own.

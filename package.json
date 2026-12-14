@@ -5,6 +5,7 @@
   "description": "Ten small, zero-dependency developer tools in one repo.",
   "license": "MIT",
   "type": "module",
+  "repository": "https://github.com/draq123/dev-toolbox",
   "engines": {
     "node": ">=20"
   },

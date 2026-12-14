@@ -1,8 +1,20 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 function firstMatch(text, regex) {
   return text.match(regex)?.[1]?.trim() ?? null;
+}
+
+/** First workflow file in .github/workflows, preferring ci.yml / ci.yaml. */
+async function findWorkflow(dir) {
+  try {
+    const files = (await readdir(path.join(dir, ".github", "workflows")))
+      .filter((name) => /\.ya?ml$/i.test(name))
+      .sort();
+    return files.find((name) => /^ci\.ya?ml$/i.test(name)) ?? files[0] ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /** Read package.json / pyproject.toml / Cargo.toml / go.mod next to the README. */
@@ -20,6 +32,8 @@ export async function readManifest(dir) {
       const json = JSON.parse(text);
       const repo = typeof json.repository === "string" ? json.repository : json.repository?.url;
       const cleanRepo = repo ? repo.replace(/^git\+/, "").replace(/\.git$/, "") : null;
+      const github = cleanRepo?.match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)/);
+      const workflow = github ? await findWorkflow(dir) : null;
       return {
         kind: "node",
         name: json.name,
@@ -27,6 +41,15 @@ export async function readManifest(dir) {
         license: typeof json.license === "string" ? json.license : null,
         language: json.engines?.node ? { label: "node", value: `>=${String(json.engines.node).replace(/^>=?/, "")}` } : null,
         repository: cleanRepo,
+        github: github ? { owner: github[1], repo: github[2] } : null,
+        ci: workflow
+          ? {
+              workflow,
+              branch: "main",
+              image: `https://github.com/${github[1]}/${github[2]}/actions/workflows/${workflow}/badge.svg?branch=main`,
+              link: `https://github.com/${github[1]}/${github[2]}/actions/workflows/${workflow}`,
+            }
+          : null,
         registry: json.name && !json.private
           ? { label: "npm", name: json.name, link: `https://www.npmjs.com/package/${json.name}` }
           : null,

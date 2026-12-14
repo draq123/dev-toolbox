@@ -133,6 +133,7 @@ function badge(label, message, color, link) {
 export function buildBadges(manifest) {
   if (!manifest) return "";
   const badges = [];
+  if (manifest.ci) badges.push(`[![CI](${manifest.ci.image})](${manifest.ci.link})`);
   if (manifest.version) badges.push(badge("version", manifest.version, "blue"));
   if (manifest.license) badges.push(badge("license", manifest.license, "green"));
   if (manifest.language) badges.push(badge(manifest.language.label, manifest.language.value, "brightgreen"));
