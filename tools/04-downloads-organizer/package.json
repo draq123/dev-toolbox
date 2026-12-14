@@ -1,0 +1,13 @@
+{
+  "name": "@dev-toolbox/downloads-organizer",
+  "version": "1.0.0",
+  "description": "Sort a messy Downloads folder into categories, with dry-run, watch mode and undo.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "organize-downloads": "./bin/organize-downloads.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

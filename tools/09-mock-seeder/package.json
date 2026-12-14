@@ -1,0 +1,13 @@
+{
+  "name": "@dev-toolbox/mock-seeder",
+  "version": "1.0.0",
+  "description": "Turn a sample JSON payload or CSV header into thousands of realistic fake records.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mock-seeder": "./bin/mock-seeder.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

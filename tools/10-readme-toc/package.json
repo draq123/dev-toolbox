@@ -1,0 +1,13 @@
+{
+  "name": "@dev-toolbox/readme-toc",
+  "version": "1.0.0",
+  "description": "Keep your README table of contents and shields.io badges in sync with the document and manifest.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "readme-toc": "./bin/readme-toc.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@dev-toolbox/port-killer",
+  "version": "1.0.0",
+  "description": "List listening TCP ports and kill the stuck process behind one, interactively.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "port-killer": "./bin/port-killer.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

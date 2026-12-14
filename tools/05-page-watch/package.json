@@ -1,0 +1,13 @@
+{
+  "name": "@dev-toolbox/page-watch",
+  "version": "1.0.0",
+  "description": "Watch a URL (or one CSS selector on it) and ping a Discord/Slack/Telegram webhook when it changes.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "page-watch": "./bin/page-watch.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

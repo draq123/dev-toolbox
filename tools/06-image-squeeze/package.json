@@ -1,0 +1,13 @@
+{
+  "name": "@dev-toolbox/image-squeeze",
+  "version": "1.0.0",
+  "description": "Batch-convert images to WebP, resize oversized ones and strip EXIF/GPS metadata.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "image-squeeze": "./bin/image-squeeze.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

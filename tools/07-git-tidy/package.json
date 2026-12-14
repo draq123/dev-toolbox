@@ -1,0 +1,13 @@
+{
+  "name": "@dev-toolbox/git-tidy",
+  "version": "1.0.0",
+  "description": "Audit local repositories for merged branches, stale stashes and unpushed commits, then clean up safely.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "git-tidy": "./bin/git-tidy.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "dev-toolbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ten small, zero-dependency developer tools in one repo.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "toc": "node tools/10-readme-toc/bin/readme-toc.js README.md --write"
+  }
+}

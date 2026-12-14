@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab session export</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Tab session</h1>
+        <p id="stats" class="stats">Reading tabs…</p>
+      </div>
+      <button id="refresh" class="ghost" title="Rescan tabs" aria-label="Rescan tabs">↻</button>
+    </header>
+
+    <div class="options">
+      <label><input type="checkbox" id="allWindows" /> All windows</label>
+      <label><input type="checkbox" id="groupDomains" checked /> Group by domain</label>
+      <label><input type="checkbox" id="skipPinned" /> Skip pinned</label>
+    </div>
+
+    <div class="actions">
+      <button id="copy" class="primary">Copy Markdown</button>
+      <button id="downloadMd">.md</button>
+      <button id="downloadJson">.json</button>
+    </div>
+
+    <pre id="preview" class="preview" aria-live="polite"></pre>
+    <p id="status" class="status" role="status"></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "@dev-toolbox/dead-links",
+  "version": "1.0.0",
+  "description": "Find broken external URLs, dead anchors and missing images in Markdown docs.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "dead-links": "./bin/dead-links.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

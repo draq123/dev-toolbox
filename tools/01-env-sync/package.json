@@ -1,0 +1,16 @@
+{
+  "name": "@dev-toolbox/env-sync",
+  "version": "1.0.0",
+  "description": "Find every environment variable your code reads and diff it against .env / .env.example.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "env-sync": "./bin/env-sync.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

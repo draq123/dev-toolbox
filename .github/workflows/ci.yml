@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run tests
+        run: node --test
+
+      - name: README table of contents is current
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: node tools/10-readme-toc/bin/readme-toc.js README.md --check
+
+      - name: Markdown links are alive (local checks only)
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: node tools/03-dead-link-checker/bin/dead-links.js . --offline
