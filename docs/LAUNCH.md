@@ -49,7 +49,7 @@ Body:
 >   because VHS and ffmpeg were not installed.
 >
 > Install with `npm i -g github:draq123/dev-toolbox`, or run one with
-> `npm exec --package=github:draq123/dev-toolbox -- dead-links .`.
+> `npm exec --yes --package=github:draq123/dev-toolbox -- dead-links .`.
 >
 > Repo: https://github.com/draq123/dev-toolbox
 >

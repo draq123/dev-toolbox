@@ -6,8 +6,8 @@
 ## How it was made
 
 1. `terminal.html` renders a deterministic 1520×812 terminal frame for any
-   `?f=<n>` (10 fps). It reproduces the captured run line for line, with the
-   fixture path shortened to `~/acme-api`.
+   `?f=<n>` (10 fps). It reproduces the captured run with the fixture path
+   shortened to `~/acme-api` and Windows path separators normalized to `/`.
 2. Each frame is captured in a browser at 760×406 (`maxWidth: 760`) and saved
    as `000.png` … `042.png` in a scratch directory.
 3. `scripts/make-demo-gif.mjs` decodes the PNGs with `node:zlib`, builds a
